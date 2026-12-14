@@ -9,13 +9,12 @@ namespace sherbakov
   {
   public:
     Rectangle(double width, double height, const point_t& center);
-
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
-
+    Shape* clone() const override;
   private:
     double width_;
     double height_;

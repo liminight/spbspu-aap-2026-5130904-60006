@@ -1,6 +1,6 @@
 #include "ellipse.hpp"
-#include <stdexcept>
 #include <cmath>
+#include <stdexcept>
 
 namespace sherbakov
 {
@@ -20,8 +20,8 @@ namespace sherbakov
 
   double Ellipse::getArea() const
   {
-    const double PI = std::acos(neg_one);
-    return PI * rx_ * ry_;
+    const double pi = std::acos(neg_one);
+    return pi * rx_ * ry_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
@@ -48,5 +48,10 @@ namespace sherbakov
     }
     rx_ *= k;
     ry_ *= k;
+  }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
   }
 }

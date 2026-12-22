@@ -232,7 +232,7 @@ namespace sherbakov
     return size_ == 0;
   }
 
-  double CompositeShape::getArea() const
+  double CompositeShape::getArea() const noexcept
   {
     double total_area = 0.0;
     for (std::size_t i = 0; i < size_; ++i)
@@ -242,7 +242,7 @@ namespace sherbakov
     return total_area;
   }
 
-  rectangle_t CompositeShape::getFrameRect() const
+  rectangle_t CompositeShape::getFrameRect() const noexcept
   {
     if (empty())
     {
@@ -263,13 +263,13 @@ namespace sherbakov
     return overall;
   }
 
-  void CompositeShape::move(const point_t& p)
+  void CompositeShape::move(const point_t& p) noexcept
   {
     const rectangle_t rect = getFrameRect();
     move(p.x - rect.pos.x, p.y - rect.pos.y);
   }
 
-  void CompositeShape::move(double dx, double dy)
+  void CompositeShape::move(double dx, double dy) noexcept
   {
     for (std::size_t i = 0; i < size_; ++i)
     {

@@ -16,7 +16,7 @@ namespace sherbakov
   const double tri_bx = 4.0;
   const double tri_cy = 3.0;
   const double zero = 0.0;
-  
+
   void print(const CompositeShape& c)
   {
     for (std::size_t i = 0; i < c.size(); ++i)
@@ -31,7 +31,7 @@ namespace sherbakov
     std::cout << "overall: width=" << r.width << " height=" << r.height << " center=(" << r.pos.x << ", " << r.pos.y
               << ")\n";
   }
-  
+
   void scaleAll(CompositeShape& c, const point_t& pivot, double k)
   {
     for (std::size_t i = 0; i < c.size(); ++i)

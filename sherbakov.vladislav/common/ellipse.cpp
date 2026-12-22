@@ -18,23 +18,23 @@ namespace sherbakov
     }
   }
 
-  double Ellipse::getArea() const
+  double Ellipse::getArea() const noexcept
   {
     const double pi = std::acos(neg_one);
     return pi * rx_ * ry_;
   }
 
-  rectangle_t Ellipse::getFrameRect() const
+  rectangle_t Ellipse::getFrameRect() const noexcept
   {
     return {two * rx_, two * ry_, center_};
   }
 
-  void Ellipse::move(const point_t& p)
+  void Ellipse::move(const point_t& p) noexcept
   {
     center_ = p;
   }
 
-  void Ellipse::move(double dx, double dy)
+  void Ellipse::move(double dx, double dy) noexcept
   {
     center_.x += dx;
     center_.y += dy;

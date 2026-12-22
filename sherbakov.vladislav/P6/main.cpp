@@ -49,7 +49,6 @@ namespace sherbakov
 int main()
 {
   using namespace sherbakov;
-  
   CompositeShape composite;
   try
   {

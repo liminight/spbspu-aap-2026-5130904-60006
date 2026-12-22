@@ -36,10 +36,10 @@ namespace sherbakov
     std::size_t size() const noexcept;
     bool empty() const noexcept;
 
-    double getArea() const override;
-    rectangle_t getFrameRect() const override;
-    void move(const point_t& p) override;
-    void move(double dx, double dy) override;
+    double getArea() const noexcept override;
+    rectangle_t getFrameRect() const noexcept override;
+    void move(const point_t& p) noexcept override;
+    void move(double dx, double dy) noexcept override;
     void scale(double k) override;
     Shape* clone() const override;
 

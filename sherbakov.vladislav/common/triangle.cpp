@@ -15,17 +15,17 @@ namespace sherbakov
     c_(c)
   {}
 
-  point_t Triangle::getCenter() const
+  point_t Triangle::getCenter() const noexcept
   {
     return {(a_.x + b_.x + c_.x) / center_divisor, (a_.y + b_.y + c_.y) / center_divisor};
   }
 
-  double Triangle::getArea() const
+  double Triangle::getArea() const noexcept
   {
     return std::abs((a_.x * (b_.y - c_.y) + b_.x * (c_.y - a_.y) + c_.x * (a_.y - b_.y)) / area_divisor);
   }
 
-  rectangle_t Triangle::getFrameRect() const
+  rectangle_t Triangle::getFrameRect() const noexcept
   {
     const double min_x = std::min({a_.x, b_.x, c_.x});
     const double max_x = std::max({a_.x, b_.x, c_.x});
@@ -35,13 +35,13 @@ namespace sherbakov
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / half, (min_y + max_y) / half}};
   }
 
-  void Triangle::move(const point_t& p)
+  void Triangle::move(const point_t& p) noexcept
   {
     const point_t center = getCenter();
     move(p.x - center.x, p.y - center.y);
   }
 
-  void Triangle::move(double dx, double dy)
+  void Triangle::move(double dx, double dy) noexcept
   {
     a_.x += dx;
     a_.y += dy;

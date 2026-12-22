@@ -17,7 +17,7 @@ namespace sherbakov
     Shape* clone() const override;
   private:
     point_t a_, b_, c_;
-    point_t getCenter() const;
+    point_t getCenter() const noexcept;
   };
 }
 

@@ -14,22 +14,22 @@ namespace sherbakov
     }
   }
 
-  double Rectangle::getArea() const
+  double Rectangle::getArea() const noexcept
   {
     return width_ * height_;
   }
 
-  rectangle_t Rectangle::getFrameRect() const
+  rectangle_t Rectangle::getFrameRect() const noexcept
   {
     return {width_, height_, center_};
   }
 
-  void Rectangle::move(const point_t& p)
+  void Rectangle::move(const point_t& p) noexcept
   {
     center_ = p;
   }
 
-  void Rectangle::move(double dx, double dy)
+  void Rectangle::move(double dx, double dy) noexcept
   {
     center_.x += dx;
     center_.y += dy;
